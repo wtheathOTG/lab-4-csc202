@@ -26,9 +26,6 @@ def is_empty(tree: BinarySearchTree) -> bool:
 
 
 def insert(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
-    if not tree:
-        raise ValueError("Cannot insert on empty BST Object")
-
     def _insert(root: BinTree, is_lt: Callable[[Any, Any], bool]) -> BinTree:
         nonlocal value
         match root:
@@ -47,9 +44,6 @@ def insert(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
 
 
 def lookup(tree: BinarySearchTree, value: Any) -> bool:
-    if not tree:
-        raise ValueError("Cannot lookup on empty BST Object")
-
     def _lookup(root: BinTree, is_lt: Callable[[Any, Any], bool]) -> bool:
         nonlocal value
         match root:
@@ -68,9 +62,6 @@ def lookup(tree: BinarySearchTree, value: Any) -> bool:
 
 
 def delete(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
-    if not tree:
-        raise ValueError("Cannot delete on empty BST Object")
-
     is_lt = tree.comes_before
 
     def _get_max(root: BinTree) -> Any:
@@ -108,8 +99,8 @@ def delete(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
                     if not is_lt(root_v, value):
                         return _delete_root(root)
 
-                    return _find(r)
+                    return Node(root_v, l, _find(r))
 
-                return _find(l)
+                return Node(root_v, _find(l), r)
 
     return BinarySearchTree(tree.comes_before, _find(tree.tree))
