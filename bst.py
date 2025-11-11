@@ -21,10 +21,12 @@ class BinarySearchTree:
     tree: BinTree
 
 
+# Returns if the root node is absent in a BST
 def is_empty(tree: BinarySearchTree) -> bool:
     return tree.tree == None
 
 
+# Returns a new BST with the value inserted into the original BST
 def insert(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
     def _insert(root: BinTree, is_lt: Callable[[Any, Any], bool]) -> BinTree:
         nonlocal value
@@ -43,6 +45,7 @@ def insert(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
     return BinarySearchTree(tree.comes_before, _insert(tree.tree, tree.comes_before))
 
 
+# Returns whether a value exists in a BST
 def lookup(tree: BinarySearchTree, value: Any) -> bool:
     def _lookup(root: BinTree, is_lt: Callable[[Any, Any], bool]) -> bool:
         nonlocal value
@@ -61,6 +64,7 @@ def lookup(tree: BinarySearchTree, value: Any) -> bool:
     return _lookup(tree.tree, tree.comes_before)
 
 
+# Returns a new BST with the removal of a value from the original BST
 def delete(tree: BinarySearchTree, value: Any) -> BinarySearchTree:
     is_lt = tree.comes_before
 
